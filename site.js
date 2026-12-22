@@ -84,6 +84,10 @@
     try { return await q.abortSignal(c.signal); } catch (e) { return { data: null, error: e, status: 0 }; } finally { clearTimeout(t); }
   }
   const boot = () => ask(sb.rpc('boot'));
+  async function auth() {
+    const { data: { session } } = await sb.auth.getSession();
+    return { apikey: CFG.key, authorization: `Bearer ${session ? session.access_token : ''}` };
+  }
 
   /* ---------- התוכנה עצמה ---------- */
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -198,11 +202,10 @@
         get doc() { return S.doc ? clone(S.doc) : null; },
         email: user.email || '', save, login, retry() { fails = 0; check(true); },
         attach(a) { app = a; show(); },
-        // העוזר: הפונקציה בשרת, עם הכניסה של מי שמחובר
-        assist: { url: CFG.url + '/functions/v1/assist', async auth() {
-          const { data: { session } } = await sb.auth.getSession();
-          return { apikey: CFG.key, authorization: `Bearer ${session ? session.access_token : ''}` };
-        } },
+        // העוזר והמשוב: פונקציות בשרת, עם הכניסה של מי שמחובר
+        assist: { url: CFG.url + '/functions/v1/assist', auth },
+        // כמה משובים עוד לא נקראו: מספר אצל יאיר, null אצל כל השאר, undefined כשאין תשובה
+        feedback: { url: CFG.url + '/functions/v1/feedback', auth, ver: APP, async unread() { const { data, error } = await ask(sb.rpc('feedback_unread')); return error ? undefined : data; } },
         async signOut() {
           if (S.dirty) await push();
           gone = true; clearTimeout(timer);
