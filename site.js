@@ -198,6 +198,11 @@
         get doc() { return S.doc ? clone(S.doc) : null; },
         email: user.email || '', save, login, retry() { fails = 0; check(true); },
         attach(a) { app = a; show(); },
+        // העוזר: הפונקציה בשרת, עם הכניסה של מי שמחובר
+        assist: { url: CFG.url + '/functions/v1/assist', async auth() {
+          const { data: { session } } = await sb.auth.getSession();
+          return { apikey: CFG.key, authorization: `Bearer ${session ? session.access_token : ''}` };
+        } },
         async signOut() {
           if (S.dirty) await push();
           gone = true; clearTimeout(timer);
