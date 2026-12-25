@@ -5,7 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://srvxqyvspoloyqvmzxrz.supabase.co; connect-src 'self' https://srvxqyvspoloyqvmzxrz.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-shell>
@@ -32,7 +33,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system
 .login{position:fixed;inset:0;display:grid;place-items:center;padding:24px;overflow:auto}
 .lg-card{width:min(400px,100%);background:var(--surf);border-radius:28px;padding:40px 30px 34px;box-shadow:6px 6px 14px var(--ed),-6px -6px 14px var(--el);display:grid;justify-items:center;text-align:center}
 .lg-mark{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--acc);color:var(--onacc);margin-bottom:18px}
-.lg-logo{display:block;max-width:240px;max-height:130px;object-fit:contain;margin-bottom:20px;border-radius:14px}
+.lg-logo{display:block;max-width:240px;max-height:210px;object-fit:contain;margin-bottom:18px}
+[data-theme=dark] .lg-logo{background:#fffdf7;padding:16px 22px;border-radius:22px;box-sizing:content-box}
+.lg-wait{width:26px;height:26px;border-radius:0;background:none;color:var(--mut);margin:0 0 6px}
+.lg-wait svg{width:24px;height:24px}
 .login:not([data-mode=wait]) .lg-wait{display:none}
 .lg-mark svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lg-card h1{font:800 30px/1.2 Heebo,Assistant,sans-serif;margin:0 0 26px}
@@ -62,7 +66,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system
 <body>
 <div class="login" id="login" data-mode="wait">
   <main class="lg-card" aria-labelledby="lgTitle">
-    <div class="lg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
+    <img class="lg-logo" src="icons/logo.png" alt=""><div class="lg-mark lg-wait" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
     <h1 id="lgTitle">דיווח שעות</h1>
     <button class="lg-g" type="button" id="lgBtn" hidden><span class="lg-gi"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><span class="lg-sp" aria-hidden="true"></span><span id="lgBtnL">כניסה עם Google</span></button>
     <p class="lg-err" id="lgErr" role="alert" hidden></p>
@@ -71,6 +75,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system
 </div>
 <noscript><p style="padding:20px">האתר צריך JavaScript כדי לעבוד.</p></noscript>
 <script src="supabase.js?v=4ec3b7e87b1e"></script>
-<script src="site.js?v=c00bc4cbe231" data-app="b8c530c229df"></script>
+<script src="site.js?v=c00bc4cbe231" data-app="fe134bf7fdb9"></script>
 </body>
 </html>
